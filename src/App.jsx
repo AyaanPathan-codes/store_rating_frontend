@@ -1,10 +1,54 @@
-function App() {
-  return (
-    <div>
-      <h1>Store Rating App</h1>
-      <p>Welcome to our application!</p>
-    </div>
-  );
+import { Navigate, Route, Routes } from "react-router-dom";
+import { useAuth } from "./context/AuthContext";
+import { homeFor } from "./utils/roles";
+import Layout from "./components/Layout";
+import ProtectedRoute from "./components/ProtectedRoute";
+import Spinner from "./components/Spinner";
+import AdminDashboard from "./pages/AdminDashboard";
+import ComingSoon from "./pages/ComingSoon";
+import Login from "./pages/Login";
+import NotFound from "./pages/NotFound";
+import Signup from "./pages/Signup";
+
+// "/" sends you to your own home (or to login)
+function RootRedirect() {
+  const { user, loading } = useAuth();
+  if (loading) return <Spinner />;
+  return <Navigate to={user ? homeFor(user.role) : "/login"} replace />;
 }
 
-export default App;
+// login/signup are pointless when already logged in
+function PublicOnly({ children }) {
+  const { user, loading } = useAuth();
+  if (loading) return <Spinner />;
+  return user ? <Navigate to={homeFor(user.role)} replace /> : children;
+}
+
+// one wrapper per role: auth check + navbar
+const area = (roles) => (
+  <ProtectedRoute roles={roles}>
+    <Layout />
+  </ProtectedRoute>
+);
+
+export default function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<RootRedirect />} />
+      <Route path="/login" element={<PublicOnly><Login /></PublicOnly>} />
+      <Route path="/signup" element={<PublicOnly><Signup /></PublicOnly>} />
+
+      <Route element={area(["ADMIN"])}>
+        <Route path="/admin" element={<AdminDashboard />} />
+      </Route>
+      <Route element={area(["USER"])}>
+        <Route path="/stores" element={<ComingSoon title="Stores" />} />
+      </Route>
+      <Route element={area(["OWNER"])}>
+        <Route path="/owner" element={<ComingSoon title="Dashboard" />} />
+      </Route>
+
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+  );
+}
