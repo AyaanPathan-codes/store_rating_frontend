@@ -1,4 +1,4 @@
-import api, { apiError } from "../api/client";
+import api, { apiError } from "../api/Client";
 import { useEffect, useState } from "react";
 import Alert from "./Alert";
 import Button from "./Button";
