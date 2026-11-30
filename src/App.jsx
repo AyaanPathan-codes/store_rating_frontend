@@ -4,7 +4,11 @@ import { homeFor } from "./utils/roles";
 import Layout from "./components/Layout";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Spinner from "./components/Spinner";
+import AddStore from "./pages/AddStore";
+import AddUser from "./pages/AddUser";
 import AdminDashboard from "./pages/AdminDashboard";
+import AdminStores from "./pages/AdminStores";
+import AdminUsers from "./pages/AdminUsers";
 import ComingSoon from "./pages/ComingSoon";
 import Login from "./pages/Login";
 import NotFound from "./pages/NotFound";
@@ -40,6 +44,10 @@ export default function App() {
 
       <Route element={area(["ADMIN"])}>
         <Route path="/admin" element={<AdminDashboard />} />
+        <Route path="/admin/users" element={<AdminUsers />} />
+        <Route path="/admin/users/new" element={<AddUser />} />
+        <Route path="/admin/stores" element={<AdminStores />} />
+        <Route path="/admin/stores/new" element={<AddStore />} />
       </Route>
       <Route element={area(["USER"])}>
         <Route path="/stores" element={<ComingSoon title="Stores" />} />

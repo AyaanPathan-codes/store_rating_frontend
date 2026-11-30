@@ -7,6 +7,13 @@ export const rules = {
     if (n > 60) return "Name must be at most 60 characters";
     return "";
   },
+    // stores: any name up to 100 characters (the 20-60 rule is for people's names)
+  storeName: (v) => {
+    const n = v.trim().length;
+    if (n < 1) return "Store name is required";
+    if (n > 100) return "Store name must be at most 100 characters";
+    return "";
+  },
   email: (v) => (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? "" : "Enter a valid email address"),
   address: (v) => {
     if (!v.trim()) return "Address is required";

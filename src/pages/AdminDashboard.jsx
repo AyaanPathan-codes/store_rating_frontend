@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import api, { apiError } from "../api/client";
+import api, { apiError } from "../api/Client";
 import Alert from "../components/Alert";
+import ButtonLink from "../components/ButtonLink";
 import Spinner from "../components/Spinner";
 
 function Stat({ label, value, tint }) {
@@ -35,7 +36,12 @@ export default function AdminDashboard() {
           <Stat label="Ratings submitted" value={stats.totalRatings} />
         </div>
       )}
-      <p className="mt-8 text-sm text-muted">The users and stores tables come in the next step.</p>
+      <div className="mt-8 flex flex-wrap gap-3">
+        <ButtonLink to="/admin/users/new">Add user</ButtonLink>
+        <ButtonLink to="/admin/stores/new" variant="ghost">
+          Add store
+        </ButtonLink>
+      </div>
     </>
   );
 }

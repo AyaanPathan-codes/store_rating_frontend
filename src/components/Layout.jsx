@@ -6,7 +6,11 @@ import ChangePasswordModal from "./ChangePasswordModal";
 
 // which links each role sees in the top bar
 const links = {
-  ADMIN: [{ to: "/admin", label: "Dashboard", end: true }],
+  ADMIN: [
+    { to: "/admin", label: "Dashboard", end: true },
+    { to: "/admin/users", label: "Users" },
+    { to: "/admin/stores", label: "Stores" },
+  ],
   USER: [{ to: "/stores", label: "Stores" }],
   OWNER: [{ to: "/owner", label: "Dashboard" }],
 };
