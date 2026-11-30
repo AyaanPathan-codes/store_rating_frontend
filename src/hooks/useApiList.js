@@ -1,6 +1,6 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
-import api, { apiError } from "../api/client";
+import api, { apiError } from "../api/Client";
 
 // GET `url` with `params`, and re-fetch whenever they change.
 // Keeps the previous data on screen while loading, and ignores out-of-date responses.
