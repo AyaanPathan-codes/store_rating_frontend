@@ -77,17 +77,17 @@ The application provides separate functionalities for **System Administrators, N
 
 ### Admin Dashboard
 
-![Admin Dashboard](./sc/Admin.png)<img alt="Home Page" src="./sc/admin1.png" width="800">
+![Admin Dashboard](./sc/Admin.png)<img alt="Home Page" src="./sc/Admin1.png" width="800">
 
 ### User Dashboard
 
-![User Dashboard](./sc/user.png)
+![User Dashboard](./sc/User.png)
 
 ### Store Owner Dashboard
 
-![Store Owner Dashboard](./sc/owner.png)
+![Store Owner Dashboard](./sc/Owner.png)
 
-<img alt="" src="./sc/owner1.png" width="800">
+<img alt="" src="./sc/Owner1.png" width="800">
 
 ## 🏗️ Project Architecture
 
