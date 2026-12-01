@@ -21,10 +21,10 @@ export default function Layout() {
 
   return (
     <div className="min-h-screen">
-      <header className="border-b border-line bg-white">
+      <header className="sticky top-0 z-10 border-b border-line bg-white">
         <nav className="mx-auto flex h-16 max-w-6xl items-center gap-1 px-6" aria-label="Main">
           <span className="mr-5 flex items-center gap-2 text-lg font-bold">
-            <span className="h-[22px] w-[22px] rounded-[7px] bg-lime-300" aria-hidden="true" />
+            <img src="/logo.png" alt="StoreRating" className="h-6 w-6" />
             StoreRating
           </span>
           {links[user.role].map((l) => (

@@ -5,7 +5,8 @@ export default function AuthShell({ title, subtitle, children, footer }) {
       <div className="w-full max-w-md">
         <div className="mb-5 text-center">
           <div className="flex items-center justify-center gap-2 text-2xl font-bold">
-            <span className="h-6 w-6 rounded-lg bg-lime-300" aria-hidden="true" />
+            <img src="/logo.png" alt="StoreRating" className="h-6 w-6" />
+           
             StoreRating
           </div>
           <h1 className="mt-4 text-lg font-semibold">{title}</h1>

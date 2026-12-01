@@ -1,7 +1,6 @@
 import Alert from "../components/Alert";
-import Button from "../components/Button";
 import ButtonLink from "../components/ButtonLink";
-import FilterInput from "../components/FilterInput";
+import FilterMenu, { AppliedFilters } from "../components/FilterMenu";
 import RatingStars from "../components/RatingStars";
 import SortHeader from "../components/SortHeader";
 import Spinner from "../components/Spinner";
@@ -9,8 +8,16 @@ import useApiList from "../hooks/useApiList";
 import useFlash from "../hooks/useFlash";
 import useTableQuery from "../hooks/useTableQuery";
 
+const NO_FILTERS = { name: "", email: "", address: "" };
+
+const FILTER_FIELDS = [
+  { name: "name", label: "Name", placeholder: "e.g. Green Basket" },
+  { name: "email", label: "Email", placeholder: "e.g. contact@store.com" },
+  { name: "address", label: "Address", placeholder: "e.g. MG Road" },
+];
+
 export default function AdminStores() {
-  const q = useTableQuery({ name: "", email: "", address: "" }, { sortBy: "name", order: "asc" });
+  const q = useTableQuery(NO_FILTERS, { sortBy: "name", order: "asc" });
   const { data, loading, error } = useApiList("/admin/stores", q.params);
   const flash = useFlash();
   const stores = data?.stores;
@@ -19,31 +26,23 @@ export default function AdminStores() {
     <>
       <div className="mb-5 flex flex-wrap items-center gap-3">
         <h1 className="text-2xl font-semibold">Stores</h1>
-        <ButtonLink to="/admin/stores/new" className="ml-auto">
-          Add store
-        </ButtonLink>
+        <div className="ml-auto flex items-center gap-3">
+          <ButtonLink to="/admin/stores/new">Add store</ButtonLink>
+          <FilterMenu fields={FILTER_FIELDS} values={q.filters} onApply={q.applyFilters} />
+        </div>
       </div>
 
-      <div className="mb-4 space-y-3">
+      <div className="mb-4 space-y-3 empty:hidden">
         <Alert type="success">{flash}</Alert>
         <Alert>{error}</Alert>
       </div>
 
-      <div className="mb-4 flex flex-wrap gap-3">
-        <FilterInput label="Filter by name" value={q.filters.name} onChange={(e) => q.setFilter("name", e.target.value)} />
-        <FilterInput label="Filter by email" value={q.filters.email} onChange={(e) => q.setFilter("email", e.target.value)} />
-        <FilterInput label="Filter by address" value={q.filters.address} onChange={(e) => q.setFilter("address", e.target.value)} />
-        {q.hasFilters && (
-          <Button variant="ghost" onClick={q.clearFilters}>
-            Clear filters
-          </Button>
-        )}
-      </div>
+      <AppliedFilters fields={FILTER_FIELDS} values={q.filters} onRemove={q.removeFilter} onClear={q.clearFilters} />
 
       {!stores && loading && <Spinner />}
       {stores && (
         <>
-          <p className="mb-2 text-sm text-muted" aria-live="polite">
+          <p className="mb-2.5 text-sm text-muted" aria-live="polite">
             {stores.length} {stores.length === 1 ? "store" : "stores"}
           </p>
           <div className="overflow-x-auto rounded-2xl border border-line bg-white shadow-sm">
@@ -59,10 +58,10 @@ export default function AdminStores() {
               <tbody className={loading ? "opacity-60" : ""}>
                 {stores.map((s) => (
                   <tr key={s.id} className="border-t border-lime-100">
-                    <td className="px-4 py-3 font-medium">{s.name}</td>
-                    <td className="px-4 py-3 text-stone-700">{s.email}</td>
-                    <td className="px-4 py-3 text-stone-700">{s.address}</td>
-                    <td className="px-4 py-3">
+                    <td className="px-4 py-3 align-middle font-medium">{s.name}</td>
+                    <td className="px-4 py-3 align-middle text-stone-700">{s.email}</td>
+                    <td className="px-4 py-3 align-middle text-stone-700">{s.address}</td>
+                    <td className="px-4 py-3 align-middle">
                       <RatingStars value={s.avgRating} total={s.totalRatings} />
                     </td>
                   </tr>

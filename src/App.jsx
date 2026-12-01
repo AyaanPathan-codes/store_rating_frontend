@@ -9,10 +9,11 @@ import AddUser from "./pages/AddUser";
 import AdminDashboard from "./pages/AdminDashboard";
 import AdminStores from "./pages/AdminStores";
 import AdminUsers from "./pages/AdminUsers";
-import ComingSoon from "./pages/ComingSoon";
 import Login from "./pages/Login";
 import NotFound from "./pages/NotFound";
 import Signup from "./pages/Signup";
+import OwnerDashboard from "./pages/OwnerDashboard";
+import UserStores from "./pages/UserStores";
 
 // "/" sends you to your own home (or to login)
 function RootRedirect() {
@@ -50,12 +51,13 @@ export default function App() {
         <Route path="/admin/stores/new" element={<AddStore />} />
       </Route>
       <Route element={area(["USER"])}>
-        <Route path="/stores" element={<ComingSoon title="Stores" />} />
+<Route path="/stores" element={<UserStores />} />
+      
       </Route>
       <Route element={area(["OWNER"])}>
-        <Route path="/owner" element={<ComingSoon title="Dashboard" />} />
+    
+<Route path="/owner" element={<OwnerDashboard />} />
       </Route>
-
       <Route path="*" element={<NotFound />} />
     </Routes>
   );

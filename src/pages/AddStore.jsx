@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import api, { apiError } from "../api/client";
+import api, { apiError } from "../api/Client";
 import useApiList from "../hooks/useApiList";
 import { rules, validate } from "../utils/validators";
 import Alert from "../components/Alert";

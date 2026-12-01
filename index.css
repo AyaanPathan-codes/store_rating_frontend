@@ -11,3 +11,13 @@
 body {
   @apply bg-page font-sans text-lime-950 antialiased;
 }
+
+/* plain-CSS layout so the page is centered and padded no matter what */
+.app-container {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+  box-sizing: border-box;
+}
+html, body, #root { min-height: 100%; overflow-x: hidden; }

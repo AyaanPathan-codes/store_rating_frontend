@@ -2,10 +2,11 @@ import axios from "axios";
 import { useEffect, useState } from "react";
 import api, { apiError } from "../api/Client";
 
-// GET `url` with `params`, and re-fetch whenever they change.
+// GET `url` with `params`, and re-fetch whenever they change (or when reload() is called).
 // Keeps the previous data on screen while loading, and ignores out-of-date responses.
 export default function useApiList(url, params) {
   const [state, setState] = useState({ data: null, loading: true, error: "" });
+  const [tick, setTick] = useState(0);
   const key = JSON.stringify(params);
 
   useEffect(() => {
@@ -20,7 +21,7 @@ export default function useApiList(url, params) {
       });
     return () => controller.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [url, key]);
+  }, [url, key, tick]);
 
-  return state;
+  return { ...state, reload: () => setTick((t) => t + 1) };
 }

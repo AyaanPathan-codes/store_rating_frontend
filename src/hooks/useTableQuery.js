@@ -1,19 +1,19 @@
 import { useState } from "react";
-import useDebounce from "./useDebounce";
 
 const clean = (obj) => Object.fromEntries(Object.entries(obj).filter(([, v]) => v !== "" && v != null));
 
-// Holds the filter inputs + sort column for a table.
-//   filters / setFilter  -> what the inputs show right now
-//   params               -> what to send to the API (debounced filters + sort)
-//   toggleSort(field)    -> click on a column header: new column = asc, same column = flip
-export default function useTableQuery(initialFilters, initialSort) {
-  const [filters, setFilters] = useState(initialFilters);
+// Holds the *applied* filters + the sort column for a table.
+//   applyFilters(values)  -> called by the Filter menu's "Apply filter" button
+//   removeFilter(name)    -> the x on a filter chip
+//   toggleSort(field)     -> click on a column header: new column = asc, same column = flip
+//   params                -> what to send to the API
+export default function useTableQuery(emptyFilters, initialSort) {
+  const [filters, setFilters] = useState(emptyFilters);
   const [sort, setSort] = useState(initialSort);
-  const debounced = useDebounce(filters);
 
-  const setFilter = (name, value) => setFilters((f) => ({ ...f, [name]: value }));
-  const clearFilters = () => setFilters(initialFilters);
+  const applyFilters = (values) => setFilters({ ...emptyFilters, ...values });
+  const removeFilter = (name) => setFilters((f) => ({ ...f, [name]: "" }));
+  const clearFilters = () => setFilters(emptyFilters);
   const toggleSort = (field) =>
     setSort((s) =>
       s.sortBy === field
@@ -21,15 +21,14 @@ export default function useTableQuery(initialFilters, initialSort) {
         : { sortBy: field, order: "asc" }
     );
 
-  const hasFilters = Object.values(filters).some((v) => v !== "");
-
   return {
     filters,
-    setFilter,
+    applyFilters,
+    removeFilter,
     clearFilters,
-    hasFilters,
+    hasFilters: Object.values(filters).some((v) => v !== ""),
     sort,
     toggleSort,
-    params: clean({ ...debounced, ...sort }),
+    params: clean({ ...filters, ...sort }),
   };
 }

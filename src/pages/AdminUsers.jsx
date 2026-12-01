@@ -2,7 +2,7 @@ import { useState } from "react";
 import Alert from "../components/Alert";
 import Button from "../components/Button";
 import ButtonLink from "../components/ButtonLink";
-import FilterInput, { inputClass } from "../components/FilterInput";
+import FilterMenu, { AppliedFilters } from "../components/FilterMenu";
 import RoleBadge from "../components/RoleBadge";
 import SortHeader from "../components/SortHeader";
 import Spinner from "../components/Spinner";
@@ -11,8 +11,25 @@ import useApiList from "../hooks/useApiList";
 import useFlash from "../hooks/useFlash";
 import useTableQuery from "../hooks/useTableQuery";
 
+const NO_FILTERS = { name: "", email: "", address: "", role: "" };
+
+const FILTER_FIELDS = [
+  { name: "name", label: "Name", placeholder: "e.g. Rahul" },
+  { name: "email", label: "Email", placeholder: "e.g. rahul@example.com" },
+  { name: "address", label: "Address", placeholder: "e.g. Pune" },
+  {
+    name: "role",
+    label: "Role",
+    options: [
+      ["ADMIN", "Admin"],
+      ["USER", "Normal user"],
+      ["OWNER", "Store owner"],
+    ],
+  },
+];
+
 export default function AdminUsers() {
-  const q = useTableQuery({ name: "", email: "", address: "", role: "" }, { sortBy: "name", order: "asc" });
+  const q = useTableQuery(NO_FILTERS, { sortBy: "name", order: "asc" });
   const { data, loading, error } = useApiList("/admin/users", q.params);
   const [selectedId, setSelectedId] = useState(null);
   const flash = useFlash();
@@ -22,37 +39,23 @@ export default function AdminUsers() {
     <>
       <div className="mb-5 flex flex-wrap items-center gap-3">
         <h1 className="text-2xl font-semibold">Users</h1>
-        <ButtonLink to="/admin/users/new" className="ml-auto">
-          Add user
-        </ButtonLink>
+        <div className="ml-auto flex items-center gap-3">
+          <ButtonLink to="/admin/users/new">Add user</ButtonLink>
+          <FilterMenu fields={FILTER_FIELDS} values={q.filters} onApply={q.applyFilters} />
+        </div>
       </div>
 
-      <div className="mb-4 space-y-3">
+      <div className="mb-4 space-y-3 empty:hidden">
         <Alert type="success">{flash}</Alert>
         <Alert>{error}</Alert>
       </div>
 
-      <div className="mb-4 flex flex-wrap gap-3">
-        <FilterInput label="Filter by name" value={q.filters.name} onChange={(e) => q.setFilter("name", e.target.value)} />
-        <FilterInput label="Filter by email" value={q.filters.email} onChange={(e) => q.setFilter("email", e.target.value)} />
-        <FilterInput label="Filter by address" value={q.filters.address} onChange={(e) => q.setFilter("address", e.target.value)} />
-        <select aria-label="Filter by role" value={q.filters.role} onChange={(e) => q.setFilter("role", e.target.value)} className={`${inputClass} w-full sm:w-44`}>
-          <option value="">All roles</option>
-          <option value="ADMIN">Admin</option>
-          <option value="USER">Normal user</option>
-          <option value="OWNER">Store owner</option>
-        </select>
-        {q.hasFilters && (
-          <Button variant="ghost" onClick={q.clearFilters}>
-            Clear filters
-          </Button>
-        )}
-      </div>
+      <AppliedFilters fields={FILTER_FIELDS} values={q.filters} onRemove={q.removeFilter} onClear={q.clearFilters} />
 
       {!users && loading && <Spinner />}
       {users && (
         <>
-          <p className="mb-2 text-sm text-muted" aria-live="polite">
+          <p className="mb-2.5 text-sm text-muted" aria-live="polite">
             {users.length} {users.length === 1 ? "user" : "users"}
           </p>
           <div className="overflow-x-auto rounded-2xl border border-line bg-white shadow-sm">
@@ -71,14 +74,14 @@ export default function AdminUsers() {
               <tbody className={loading ? "opacity-60" : ""}>
                 {users.map((u) => (
                   <tr key={u.id} className="border-t border-lime-100">
-                    <td className="px-4 py-3 font-medium">{u.name}</td>
-                    <td className="px-4 py-3 text-stone-700">{u.email}</td>
-                    <td className="px-4 py-3 text-stone-700">{u.address}</td>
-                    <td className="px-4 py-3">
+                    <td className="px-4 py-3 align-middle font-medium">{u.name}</td>
+                    <td className="px-4 py-3 align-middle text-stone-700">{u.email}</td>
+                    <td className="px-4 py-3 align-middle text-stone-700">{u.address}</td>
+                    <td className="px-4 py-3 align-middle">
                       <RoleBadge role={u.role} />
                     </td>
-                    <td className="px-4 py-3 text-right">
-                      <Button variant="ghost" className="h-8" onClick={() => setSelectedId(u.id)} aria-label={`View details of ${u.name}`}>
+                    <td className="w-px whitespace-nowrap px-4 py-3 text-right align-middle">
+                      <Button variant="soft" size="sm" onClick={() => setSelectedId(u.id)} aria-label={`View details of ${u.name}`}>
                         View
                       </Button>
                     </td>
