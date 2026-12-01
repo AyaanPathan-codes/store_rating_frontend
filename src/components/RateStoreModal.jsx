@@ -1,5 +1,5 @@
 import { useState } from "react";
-import api, { apiError } from "../api/client";
+import api, { apiError } from "../api/Client";
 import Alert from "./Alert";
 import Button from "./Button";
 import Modal from "./Modal";
